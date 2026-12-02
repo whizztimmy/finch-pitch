@@ -1,0 +1,1064 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta charset="utf-8">
+<title>Five Small Goals</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#F5EFE3;
+  --paper:#FFFCF6;
+  --paper-2:#F8F2E7;
+  --ink:#38362F;
+  --ink-2:#6B665A;
+  --ink-3:#9A9384;
+  --line:#E7DECD;
+  --line-2:#D9CDB6;
+  --leaf:#6E9E6A;
+  --leaf-deep:#4C7849;
+  --leaf-tint:#E8F1E2;
+  --sky:#D9EAF1;
+  --sky-deep:#7FA9BE;
+  --sun:#F1C95E;
+  --sun-deep:#D9A93A;
+  --sun-tint:#FBF0D3;
+  --rose:#E3A497;
+  --rose-tint:#FBEAE5;
+  --rose-deep:#B5675A;
+  --birb:#A9D6C3;
+  --birb-deep:#86BFA8;
+  --radius:22px;
+  --shadow:0 1px 0 rgba(90,70,30,.04), 0 10px 30px -12px rgba(90,70,30,.18);
+  --display:"Fredoka", ui-rounded, "SF Pro Rounded", system-ui, sans-serif;
+  --body:"Nunito", ui-rounded, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{
+  font-family:var(--body);
+  color:var(--ink);
+  background:var(--bg);
+  font-size:16px;
+  line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:var(--leaf-deep)}
+h1,h2,h3,h4{font-family:var(--display);font-weight:600;letter-spacing:-.01em;margin:0;line-height:1.2}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* ---------- page layout ---------- */
+.page{
+  max-width:1120px;margin:0 auto;padding:48px 28px 64px;
+  display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:72px;align-items:start;
+}
+.rail{position:sticky;top:48px;padding-top:24px}
+.eyebrow{
+  font-size:14px;font-weight:700;color:var(--ink-3);
+}
+.rail h1{font-size:44px;margin:14px 0 18px;max-width:14ch}
+.rail h1 em{font-style:normal}
+.rail .lede{font-size:18px;color:var(--ink-2);max-width:46ch}
+.rail .lede + .lede{margin-top:12px}
+.rail-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px;align-items:center}
+.rail-meta{margin-top:36px;display:grid;gap:10px;max-width:420px}
+.rail-meta div{display:flex;gap:10px;align-items:baseline;font-size:15px;color:var(--ink-2)}
+.rail-meta b{color:var(--ink);font-weight:700;min-width:92px}
+.fine{margin-top:40px;font-size:13px;color:var(--ink-3);max-width:46ch}
+
+/* ---------- pressable buttons ---------- */
+.btn{
+  --c:var(--leaf);--d:var(--leaf-deep);
+  border:0;border-radius:16px;padding:13px 20px;
+  background:var(--c);color:#fff;font-weight:800;font-size:16px;
+  box-shadow:0 4px 0 var(--d);
+  transform:translateY(0);transition:transform .08s ease, box-shadow .08s ease, filter .15s;
+  display:inline-flex;align-items:center;gap:8px;text-decoration:none;
+}
+.btn svg{width:18px;height:18px;flex:none}
+.btn:hover{filter:brightness(1.04)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 var(--d)}
+.btn.ghost{--c:var(--paper);--d:var(--line-2);color:var(--ink);border:1.5px solid var(--line-2)}
+.btn.sun{--c:var(--sun);--d:var(--sun-deep);color:#4A3A10}
+.btn.block{width:100%;justify-content:center}
+.btn[disabled]{opacity:.55;cursor:default}
+.linkish{background:none;border:0;padding:0;color:var(--leaf-deep);font-weight:700;text-decoration:underline;text-underline-offset:3px}
+
+/* ---------- phone / app column ---------- */
+.app{
+  background:var(--paper);
+  border-radius:34px;
+  box-shadow:0 0 0 1px var(--line), 0 30px 60px -30px rgba(90,70,30,.35);
+  overflow:hidden;
+}
+.topbar{
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 20px 14px;
+}
+.daypill{
+  display:inline-flex;align-items:center;gap:8px;
+  background:var(--leaf-tint);color:var(--leaf-deep);
+  font-weight:800;font-size:14px;padding:6px 12px 6px 8px;border-radius:999px;
+}
+.daypill svg{width:18px;height:18px}
+.energy{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;color:var(--ink-2)}
+.pips{display:flex;gap:4px}
+.pip{
+  width:16px;height:10px;border-radius:4px;background:var(--line);
+  transition:background .35s ease, transform .35s cubic-bezier(.3,1.6,.5,1);
+}
+.pip.on{background:var(--sun);transform:scaleY(1.15)}
+
+/* room */
+.room{position:relative;margin:0 14px;border-radius:26px;overflow:hidden;height:250px;background:var(--sky)}
+.room svg.scene{position:absolute;inset:0;width:100%;height:100%}
+.birb-wrap{
+  position:absolute;left:50%;bottom:30px;width:118px;height:118px;margin-left:-59px;
+  transition:transform 1.1s cubic-bezier(.5,0,.3,1), opacity .6s ease;
+}
+.birb{width:100%;height:100%;animation:bob 3.2s ease-in-out infinite;transform-origin:50% 100%}
+.birb .eyes{animation:blink 5s infinite;transform-origin:60px 62px}
+.birb-wrap.hop .birb{animation:hop .55s cubic-bezier(.3,1.6,.5,1)}
+.birb-wrap.away{transform:translate(170px,-220px) scale(.4) rotate(18deg);opacity:0}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+@keyframes hop{0%{transform:translateY(0) scale(1)}35%{transform:translateY(-22px) scale(1.04,.96)}70%{transform:translateY(0) scale(1.06,.92)}100%{transform:translateY(0) scale(1)}}
+
+.bubble{
+  position:absolute;left:50%;top:18px;transform:translateX(-50%);
+  width:calc(100% - 48px);max-width:330px;
+  background:#fff;border-radius:18px;padding:12px 16px;
+  font-size:15px;font-weight:600;text-align:center;
+  box-shadow:0 6px 18px -8px rgba(60,80,90,.35);
+  transition:opacity .25s ease, transform .25s ease;
+}
+.bubble::after{
+  content:"";position:absolute;left:50%;bottom:-7px;margin-left:-8px;
+  border:8px solid transparent;border-top-color:#fff;border-bottom:0;
+}
+.bubble.swap{opacity:0;transform:translateX(-50%) translateY(4px)}
+.away-note{
+  position:absolute;inset:auto 0 44px 0;text-align:center;font-weight:700;color:var(--ink-2);
+  opacity:0;transition:opacity .4s ease;
+}
+.away-note.show{opacity:1}
+.dots span{display:inline-block;animation:dot 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+@keyframes dot{0%,60%,100%{opacity:.2}30%{opacity:1}}
+
+/* sections in app */
+.sec{padding:22px 20px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:12px}
+.sec-head h2{font-size:20px}
+.sec-head span{font-size:13px;font-weight:700;color:var(--ink-3)}
+
+.checkin{
+  background:var(--paper-2);border-radius:var(--radius);padding:16px;
+  border:1px solid var(--line);
+}
+.checkin p{font-weight:700;margin-bottom:12px}
+.moods{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.mood{
+  border:1.5px solid var(--line-2);background:var(--paper);border-radius:14px;
+  padding:10px 4px 8px;display:grid;justify-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ink-2);
+  box-shadow:0 2px 0 var(--line-2);transition:transform .08s, box-shadow .08s, border-color .2s, background .2s;
+}
+.mood:active{transform:translateY(2px);box-shadow:0 0 0 var(--line-2)}
+.mood svg{width:28px;height:28px}
+.mood[aria-pressed="true"]{border-color:var(--leaf);background:var(--leaf-tint);color:var(--leaf-deep);box-shadow:0 2px 0 var(--leaf)}
+
+.goals{display:grid;gap:10px;list-style:none;margin:0;padding:0}
+.goal{
+  width:100%;text-align:left;border:1.5px solid var(--line);background:var(--paper);
+  border-radius:20px;padding:14px 14px 14px 12px;
+  display:grid;grid-template-columns:44px 1fr auto;gap:12px;align-items:center;
+  box-shadow:0 3px 0 var(--line);
+  transition:transform .08s, box-shadow .08s, background .25s, border-color .25s;
+}
+.goal:hover{border-color:var(--line-2)}
+.goal:active{transform:translateY(2px);box-shadow:0 1px 0 var(--line)}
+.goal .ic{
+  width:44px;height:44px;border-radius:14px;display:grid;place-items:center;
+  background:var(--tint,var(--leaf-tint));color:var(--tone,var(--leaf-deep));
+}
+.goal .ic svg{width:24px;height:24px}
+.goal h3{font-family:var(--body);font-weight:800;font-size:16px;letter-spacing:0}
+.goal small{display:block;color:var(--ink-2);font-size:14px;line-height:1.35;margin-top:2px}
+.goal .chk{
+  width:30px;height:30px;border-radius:50%;border:2px solid var(--line-2);
+  display:grid;place-items:center;color:#fff;transition:all .3s cubic-bezier(.3,1.6,.5,1);
+}
+.goal .chk svg{width:16px;height:16px;opacity:0;transform:scale(.4);transition:all .3s cubic-bezier(.3,1.6,.5,1)}
+.goal.done{background:var(--paper-2)}
+.goal.done h3{color:var(--ink-2)}
+.goal.done .chk{background:var(--leaf);border-color:var(--leaf)}
+.goal.done .chk svg{opacity:1;transform:scale(1)}
+.goal .plus{font-size:12px;font-weight:800;color:var(--sun-deep);display:block;margin-top:4px}
+.goal.done .plus{color:var(--ink-3)}
+
+.adventure{
+  margin:16px 20px 0;padding:18px;border-radius:var(--radius);
+  background:var(--sun-tint);border:1.5px dashed var(--sun-deep);
+  display:none;gap:12px;
+}
+.adventure.show{display:grid}
+.adventure h3{font-size:18px}
+.adventure p{color:#6A5524;font-size:15px}
+
+.app-foot{padding:22px 20px 24px;font-size:12.5px;color:var(--ink-3);text-align:center}
+.app-foot button{font-size:12.5px}
+
+/* ---------- sheet ---------- */
+.scrim{
+  position:fixed;inset:0;background:rgba(50,42,28,.38);opacity:0;pointer-events:none;
+  transition:opacity .25s ease;z-index:40;
+}
+.scrim.open{opacity:1;pointer-events:auto}
+.sheet{
+  position:fixed;z-index:50;left:50%;top:50%;
+  width:min(780px,calc(100vw - 32px));height:min(88vh,920px);
+  transform:translate(-50%,-46%) scale(.98);opacity:0;pointer-events:none;
+  background:var(--paper);border-radius:30px;box-shadow:0 40px 80px -30px rgba(40,30,10,.5);
+  display:grid;grid-template-rows:auto 1fr auto;overflow:hidden;
+  transition:transform .32s cubic-bezier(.2,.9,.3,1), opacity .2s ease;
+}
+.sheet.open{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+.sheet-head{
+  display:flex;align-items:center;gap:14px;padding:20px 22px 16px;border-bottom:1px solid var(--line);
+}
+.sheet-head .ic{width:46px;height:46px;border-radius:15px;display:grid;place-items:center;flex:none}
+.sheet-head .ic svg{width:26px;height:26px}
+.sheet-head .t{flex:1;min-width:0}
+.sheet-head .t .eyebrow{font-size:13px}
+.sheet-head h2{font-size:23px}
+.x{
+  width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line-2);background:var(--paper);
+  display:grid;place-items:center;flex:none;
+}
+.x svg{width:16px;height:16px}
+.sheet-body{overflow:auto;padding:22px 26px 30px;scroll-behavior:smooth}
+.sheet-foot{padding:14px 22px 18px;border-top:1px solid var(--line);background:var(--paper)}
+
+/* ---------- content blocks ---------- */
+.intro{color:var(--ink-2);font-size:16px;margin-bottom:22px;max-width:62ch}
+.block + .block{margin-top:28px}
+.block-title{font-size:15px;font-weight:800;color:var(--ink-3);margin:0 0 12px}
+
+.ticket{border:1.5px solid var(--line);border-radius:22px;background:var(--paper);overflow:hidden}
+.ticket + .ticket{margin-top:18px}
+.t-head{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);background:var(--paper-2)}
+.av{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-weight:800;font-size:14px;flex:none}
+.t-head .who{flex:1;min-width:0}
+.t-head .who b{display:block;font-size:15px}
+.t-head .who span{font-size:13px;color:var(--ink-2)}
+.status{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;white-space:nowrap}
+.st-solved{background:var(--leaf-tint);color:var(--leaf-deep)}
+.st-esc{background:var(--sun-tint);color:#8A6A1C}
+.st-care{background:var(--rose-tint);color:var(--rose-deep)}
+.st-route{background:var(--sky);color:#3F6A80}
+.t-body{padding:16px;display:grid;gap:12px}
+.msg{padding:12px 14px;border-radius:16px;font-size:15px;max-width:92%}
+.msg-in{background:#F2ECE0;border-top-left-radius:6px}
+.msg-out{background:var(--leaf-tint);border-top-right-radius:6px;justify-self:end}
+.msg-label{font-size:12px;font-weight:800;color:var(--ink-3);margin-bottom:4px;letter-spacing:.02em}
+.msg-out .msg-label{color:var(--leaf-deep)}
+.msg p + p{margin-top:8px}
+.msg ol,.msg ul{margin:8px 0 0;padding-left:20px}
+.msg li + li{margin-top:2px}
+.why{
+  margin:0 16px 16px;padding:12px 14px;border-radius:14px;border:1.5px dashed var(--line-2);
+  font-size:14px;color:var(--ink-2);
+}
+.why b{display:flex;align-items:center;gap:6px;color:var(--ink);font-size:13px;margin-bottom:6px}
+.why b svg{width:15px;height:15px;color:var(--sun-deep)}
+.why ul{margin:0;padding-left:18px}
+.why li + li{margin-top:4px}
+
+.seg{display:inline-flex;background:var(--paper-2);border:1.5px solid var(--line);border-radius:12px;padding:3px;margin-left:auto}
+.seg button{border:0;background:none;padding:6px 12px;border-radius:9px;font-size:13px;font-weight:800;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--paper);color:var(--ink);box-shadow:0 1px 0 var(--line-2),0 1px 6px -2px rgba(0,0,0,.12)}
+.robotic{background:#EEF0F2 !important;color:#4B5560;font-family:ui-monospace,Consolas,monospace;font-size:13.5px}
+.robotic .msg-label{color:#7A8590}
+
+/* bug report */
+.bug{border-radius:20px;border:1.5px solid var(--line-2);background:#fff;overflow:hidden}
+.bug-top{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid var(--line);font-size:13px;font-weight:800;color:var(--ink-2)}
+.bug-top code{font-family:ui-monospace,Consolas,monospace;background:var(--paper-2);border:1px solid var(--line);padding:2px 8px;border-radius:7px;color:var(--ink)}
+.bug-top .sev{margin-left:auto}
+.bug h4{font-family:var(--body);font-weight:800;font-size:17px;padding:14px 16px 4px}
+.bug dl{margin:0;padding:8px 16px 16px;display:grid;grid-template-columns:150px 1fr;gap:10px 16px;font-size:14.5px}
+.bug dt{font-weight:800;color:var(--ink-3);font-size:13px;padding-top:3px}
+.bug dd{margin:0}
+.bug ol{margin:0;padding-left:18px}
+.honest{
+  display:flex;gap:10px;align-items:flex-start;margin-top:12px;font-size:13.5px;color:var(--ink-2);
+  background:var(--paper-2);border-radius:12px;padding:10px 12px;
+}
+.honest svg{width:16px;height:16px;flex:none;margin-top:3px;color:var(--ink-3)}
+.triage{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;list-style:none;padding:0;margin:0}
+.triage li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;background:var(--paper-2);border-radius:12px;padding:10px 12px}
+.triage li i{font-style:normal;font-weight:800;color:var(--leaf-deep);font-family:var(--display)}
+
+/* soft landing */
+.tiers{display:grid;gap:12px}
+.tier{border-radius:20px;padding:16px;border:1.5px solid var(--line)}
+.tier-top{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.tier-top .n{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:600;font-size:14px}
+.tier h4{font-size:17px}
+.tier .cols{display:grid;grid-template-columns:1fr 1.4fr;gap:16px;font-size:14.5px}
+.tier .cols b{display:block;font-size:13px;color:var(--ink-3);margin-bottom:4px}
+.tier ul{margin:0;padding-left:18px}
+.t1{background:var(--paper)} .t1 .n{background:var(--leaf-tint);color:var(--leaf-deep)}
+.t2{background:#FFFBF1} .t2 .n{background:var(--sun-tint);color:#8A6A1C}
+.t3{background:#FFF7F4;border-color:#F0CFC6} .t3 .n{background:var(--rose-tint);color:var(--rose-deep)}
+.lines{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.line{background:#fff;border:1px solid #F0CFC6;border-radius:12px;padding:10px 12px;font-size:13.5px}
+.line b{display:block;font-size:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.card{background:var(--paper-2);border-radius:18px;padding:16px;font-size:14.5px}
+.card h4{font-size:16px;margin-bottom:8px}
+.card ul{margin:0;padding-left:18px}
+.card li + li{margin-top:4px}
+
+/* field notes */
+.fn-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.chip{font-size:12.5px;font-weight:800;padding:5px 10px;border-radius:999px;background:var(--paper-2);border:1px solid var(--line);color:var(--ink-2)}
+.themes{display:grid;gap:10px}
+.theme{
+  display:grid;grid-template-columns:1fr auto;gap:6px 16px;
+  padding:14px 16px;border-radius:18px;border:1.5px solid var(--line);background:var(--paper);
+}
+.theme h4{font-family:var(--body);font-weight:800;font-size:16px}
+.freq{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--ink-3);justify-self:end}
+.freq i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--line)}
+.freq i.on{background:var(--sky-deep)}
+.theme p{grid-column:1 / -1;font-size:14.5px;color:var(--ink-2)}
+.theme .ex{grid-column:1 / -1;font-size:14px;color:var(--ink);background:var(--paper-2);border-radius:12px;padding:8px 12px;border-left:3px solid var(--line-2)}
+.theme .act{grid-column:1 / -1;display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:13px;color:var(--ink-2)}
+.tag{font-size:12px;font-weight:800;padding:3px 9px;border-radius:8px}
+.tag.macro{background:var(--leaf-tint);color:var(--leaf-deep)}
+.tag.help{background:var(--sky);color:#3F6A80}
+.tag.product{background:var(--sun-tint);color:#8A6A1C}
+.tag.lead{background:var(--rose-tint);color:var(--rose-deep)}
+.src{font-size:12.5px;color:var(--ink-3);margin-top:16px}
+.src a{color:var(--ink-2)}
+.nextweek{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.nextweek li{counter-increment:n;display:grid;grid-template-columns:30px 1fr;gap:10px;align-items:start;font-size:15px}
+.nextweek li::before{content:counter(n);width:26px;height:26px;border-radius:9px;background:var(--leaf-tint);color:var(--leaf-deep);display:grid;place-items:center;font-weight:800;font-family:var(--display);font-size:14px}
+
+/* about */
+.me{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;margin-bottom:22px}
+.me .face{width:72px;height:72px;border-radius:24px;background:var(--leaf-tint);display:grid;place-items:center;font-family:var(--display);font-size:28px;color:var(--leaf-deep)}
+.me h3{font-size:24px}
+.me p{color:var(--ink-2)}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:22px}
+.fact{background:var(--paper-2);border-radius:16px;padding:12px 14px}
+.fact span{display:block;font-size:13px;font-weight:800;color:var(--ink-3)}
+.fact b{font-size:15px}
+.timeline{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.timeline li{display:grid;grid-template-columns:110px 1fr;gap:14px;padding:12px 14px;border:1.5px solid var(--line);border-radius:16px;font-size:14.5px}
+.timeline li span{font-weight:800;color:var(--ink-3);font-size:13px}
+.timeline b{display:block}
+.quote{
+  font-family:var(--display);font-weight:500;font-size:21px;line-height:1.4;color:var(--ink);
+  padding:18px 20px;background:var(--leaf-tint);border-radius:20px;
+}
+.nth{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.nth li{display:grid;grid-template-columns:26px 1fr;gap:10px;align-items:start;padding:10px 12px;border-radius:14px;background:var(--paper-2);font-size:14px;color:var(--ink-2)}
+.nth li b{display:block;color:var(--ink);font-size:14.5px}
+.nth .mk{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;margin-top:1px}
+.nth .ok .mk{background:var(--leaf);color:#fff}
+.nth .no .mk{border:2px dashed var(--line-2)}
+.nth .mk svg{width:14px;height:14px}
+.ph{background:repeating-linear-gradient(-45deg,transparent 0 6px,rgba(217,169,58,.12) 6px 12px);border-radius:6px;padding:0 4px;outline:1px dashed var(--sun-deep)}
+
+/* postcard */
+.postcard{
+  border-radius:24px;background:#FFFDF7;border:1.5px solid var(--line-2);
+  display:grid;grid-template-columns:1.4fr 1fr;overflow:hidden;
+  box-shadow:var(--shadow);
+}
+.postcard .l{padding:26px 24px;border-right:1.5px dashed var(--line-2);font-size:16px}
+.postcard .l p + p{margin-top:12px}
+.postcard .sig{font-family:var(--display);font-size:20px;margin-top:16px}
+.postcard .r{padding:22px;display:grid;gap:14px;align-content:start;background:var(--paper-2)}
+.stamp{justify-self:end;width:86px;height:100px;border-radius:8px;background:var(--sky);display:grid;place-items:center;
+  box-shadow:0 0 0 4px #fff, 0 0 0 5.5px var(--line-2)}
+.stamp svg{width:64px;height:64px}
+.addr{font-size:14px;color:var(--ink-2);border-bottom:1.5px solid var(--line-2);padding-bottom:6px}
+
+.readall-sec + .readall-sec{margin-top:44px;padding-top:32px;border-top:1.5px solid var(--line)}
+.readall-sec > h3{font-size:24px;margin-bottom:14px;display:flex;align-items:center;gap:12px}
+.readall-sec > h3 .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center}
+.readall-sec > h3 .ic svg{width:22px;height:22px}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:60;
+  background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:15px;
+  display:flex;align-items:center;gap:10px;transition:all .3s cubic-bezier(.2,.9,.3,1);pointer-events:none;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.toast i{font-style:normal;color:var(--sun)}
+
+@media (max-width:980px){
+  .page{grid-template-columns:1fr;gap:36px;max-width:560px;padding:28px 16px 48px}
+  .rail{position:static;padding-top:0}
+  .rail h1{font-size:34px}
+  .rail-meta,.fine{display:none}
+}
+@media (max-width:640px){
+  .sheet{left:0;top:auto;bottom:0;width:100%;height:92vh;border-radius:26px 26px 0 0;transform:translateY(100%)}
+  .sheet.open{transform:translateY(0)}
+  .sheet-body{padding:18px 18px 26px}
+  .tier .cols,.two,.triage,.postcard,.lines,.nth{grid-template-columns:1fr}
+  .facts{grid-template-columns:1fr 1fr}
+  .postcard .l{border-right:0;border-bottom:1.5px dashed var(--line-2)}
+  .bug dl{grid-template-columns:1fr;gap:4px}
+  .bug dd{margin-bottom:8px}
+  .timeline li{grid-template-columns:1fr;gap:2px}
+  .page{padding:0 0 32px}
+  .rail{padding:24px 18px 0}
+  .app{border-radius:0;box-shadow:none}
+}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none !important;transition:none !important}
+}
+</style>
+</head>
+<body>
+<div class="page">
+  <!-- Left rail: the cover note -->
+  <section class="rail" aria-labelledby="h1">
+    <div class="eyebrow">Application · Part-Time Support Agent, User Happiness</div>
+    <h1 id="h1">Finch launched for me <em>yesterday.</em></h1>
+    <p class="lede">Your post says I will sometimes answer questions about something that launched yesterday. So I treated my first two days with Finch as that exact test.</p>
+    <p class="lede">The work is laid out the way your users meet it: five small goals. Finish them and the birb gets enough energy for an adventure. It takes about six minutes.</p>
+    <div class="rail-actions">
+      <button class="btn" data-open="0">Start with the inbox</button>
+      <button class="btn ghost" id="readAllBtn">Read it all on one page</button>
+    </div>
+    <div class="rail-meta" aria-label="At a glance">
+      <div><b>Covers</b> Every bullet under "What you'll do"</div>
+      <div><b>Includes</b> 5 written tickets, a bug report, a care playbook, a user-research memo</div>
+      <div><b>From</b> Timothy Adetunji · 3+ years in remote support and QA</div>
+      <div><b>Honest bit</b> I'm new to Finch, and I say so wherever it matters</div>
+    </div>
+    <p class="fine">An independent job application. Not made by or affiliated with Finch. All tickets and users are fictional; the situations are drawn from public reviews. Illustrations are original.</p>
+  </section>
+
+  <!-- Right: the app -->
+  <main class="app" aria-label="Pitch, presented as a daily self-care flow">
+    <div class="topbar">
+      <span class="daypill">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M12 21v-8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M12 13c0-4 3-6 7-6 0 4-3 6-7 6Z" fill="currentColor"/><path d="M12 15c0-3-2.5-5-6-5 0 3 2.5 5 6 5Z" fill="currentColor" opacity=".6"/></svg>
+        <span id="dayLabel">Day 2</span>
+      </span>
+      <div class="energy" aria-live="polite">
+        <span>Energy</span>
+        <div class="pips" id="pips" aria-hidden="true"></div>
+        <span id="energyNum">0/5</span>
+      </div>
+    </div>
+
+    <div class="room" id="room">
+      <svg class="scene" viewBox="0 0 412 250" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <rect width="412" height="250" fill="#D9EAF1"/>
+        <!-- window -->
+        <g transform="translate(36 70)">
+          <rect width="96" height="80" rx="16" fill="#F4FAFC" stroke="#BFD6E0" stroke-width="5"/>
+          <path d="M18 52c0-9 8-15 16-13 3-7 15-8 19 0 8-1 13 5 12 13Z" fill="#fff"/>
+          <circle cx="72" cy="22" r="8" fill="#F6DC8C"/>
+          <path d="M48 0v80M0 40h96" stroke="#BFD6E0" stroke-width="4"/>
+        </g>
+        <!-- shelf + plant -->
+        <g transform="translate(300 92)">
+          <rect x="-8" y="44" width="92" height="7" rx="3.5" fill="#D2B48E"/>
+          <path d="M22 44h26l-4 -22h-18Z" fill="#E7A986"/>
+          <path d="M35 22c-2-14 4-24 14-28-1 12-6 20-14 28Z" fill="#7FAE7A"/>
+          <path d="M35 22c-4-10-12-16-22-16 3 10 10 15 22 16Z" fill="#94BE8E"/>
+          <rect x="58" y="28" width="12" height="16" rx="2" fill="#B9D4E1"/>
+          <rect x="70" y="24" width="10" height="20" rx="2" fill="#F1C95E"/>
+        </g>
+        <!-- floor -->
+        <path d="M0 196h412v54H0Z" fill="#EBD5BA"/>
+        <path d="M0 196h412" stroke="#DDC3A3" stroke-width="3"/>
+        <path d="M70 214h60M220 228h70M300 210h54M30 236h44" stroke="#DDC3A3" stroke-width="3" stroke-linecap="round"/>
+        <ellipse cx="206" cy="218" rx="92" ry="16" fill="#E5C7A3"/>
+        <ellipse cx="206" cy="218" rx="74" ry="11" fill="#EFD6B6"/>
+      </svg>
+
+      <div class="bubble" id="bubble" role="status" aria-live="polite">Hi! I hatched yesterday. We've been busy.</div>
+
+      <div class="birb-wrap" id="birbWrap">
+        <svg class="birb" viewBox="0 0 120 120" aria-label="An original round green bird with a small sprout on its head">
+          <ellipse cx="60" cy="110" rx="26" ry="4.5" fill="rgba(80,60,30,.14)"/>
+          <path d="M52 100v7M68 100v7" stroke="#E79A55" stroke-width="3.5" stroke-linecap="round"/>
+          <path d="M60 39c0-7 0-11 0-13" stroke="#6E9E6A" stroke-width="3" stroke-linecap="round"/>
+          <path d="M60 30c-3-8-10-11-17-10 2 7 8 11 17 10Z" fill="#7FAE7A"/>
+          <path d="M60 28c2-8 9-12 16-11-1 7-7 12-16 11Z" fill="#94BE8E"/>
+          <ellipse cx="60" cy="70" rx="35" ry="33" fill="var(--birb)"/>
+          <ellipse cx="60" cy="82" rx="22" ry="18" fill="#EAF6EF"/>
+          <path d="M88 66c8 6 9 18 2 24-6-3-9-13-2-24Z" fill="var(--birb-deep)"/>
+          <path d="M32 66c-8 6-9 18-2 24 6-3 9-13 2-24Z" fill="var(--birb-deep)"/>
+          <g class="eyes">
+            <circle cx="48" cy="62" r="4" fill="#2F2E2B"/><circle cx="49.4" cy="60.6" r="1.2" fill="#fff"/>
+            <circle cx="72" cy="62" r="4" fill="#2F2E2B"/><circle cx="73.4" cy="60.6" r="1.2" fill="#fff"/>
+          </g>
+          <ellipse cx="41" cy="71" rx="5.5" ry="3.2" fill="#F2B3A3" opacity=".75"/>
+          <ellipse cx="79" cy="71" rx="5.5" ry="3.2" fill="#F2B3A3" opacity=".75"/>
+          <path d="M55 67.5q5-3.5 10 0q-5 6-10 0Z" fill="#EFA25A"/>
+        </svg>
+      </div>
+      <div class="away-note" id="awayNote">Out exploring<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
+    </div>
+
+    <section class="sec" aria-labelledby="ciH">
+      <div class="checkin">
+        <p id="ciH">How's your hiring week feeling?</p>
+        <div class="moods" id="moods"></div>
+      </div>
+    </section>
+
+    <section class="sec" aria-labelledby="goalsH">
+      <div class="sec-head"><h2 id="goalsH">Today's goals</h2><span id="goalsCount">0 of 5 done</span></div>
+      <ul class="goals" id="goals"></ul>
+    </section>
+
+    <div class="adventure" id="adventure">
+      <h3><span id="advName">Sprout</span> has enough energy for an adventure</h3>
+      <p>Five goals done. Send them out, and see what they bring back.</p>
+      <button class="btn sun block" id="advBtn">Send on adventure</button>
+    </div>
+
+    <div class="app-foot">
+      Progress saves on this device. <button class="linkish" id="resetBtn">Start over</button>
+    </div>
+  </main>
+</div>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+  <div class="sheet-head">
+    <div class="ic" id="sheetIc"></div>
+    <div class="t">
+      <div class="eyebrow" id="sheetEyebrow"></div>
+      <h2 id="sheetTitle"></h2>
+    </div>
+    <button class="x" id="sheetClose" aria-label="Close">
+      <svg viewBox="0 0 16 16" fill="none"><path d="M3 3l10 10M13 3 3 13" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <div class="sheet-body" id="sheetBody"></div>
+  <div class="sheet-foot" id="sheetFoot"></div>
+</div>
+
+<div class="toast" id="toast"><i>+1</i><span>energy</span></div>
+
+<script>
+/* =========================================================
+   EDIT THIS BLOCK: your details. Anything still in [brackets]
+   shows up highlighted on the page so you can spot it.
+   ========================================================= */
+const CONFIG = {
+  name: "Timothy Adetunji",
+  firstName: "Timothy",
+  birbName: "Sprout",
+  email: "adetunjitimothy7@gmail.com",
+  linkedin: "linkedin.com/in/timztech",
+  location: "Lagos, Nigeria",
+  timezone: "Remote, UTC+1",
+  languages: "English, Yoruba (native)",
+  experience: [
+    { when: "2025 to now", role: "Technical Support Specialist, YouVersion", line: "50+ technical tickets a month in Front: account recovery, app behavior, and recurring bugs written up for engineering." },
+    { when: "2024 to 2025", role: "QA Tester & Technical Troubleshooter, uTest", line: "Reproduced defects across client apps, read network traffic with Charles Proxy and DevTools, and filed reports with exact steps, environment and impact." },
+    { when: "2024 to 2025", role: "Global Community Feedback Team, Xiaomi", line: "Around 1,500 troubleshooting requests across community platforms and Telegram. 20+ reproducible bugs escalated." },
+    { when: "2025 to 2026", role: "Trust Squad, Trust Wallet", line: "Community support, onboarding sessions for new users, beta testing, and explainer threads on new features." },
+    { when: "2025", role: "Community Moderator, Chillrogg & Eclipse", line: "Moderated a 44,000+ member Discord: conflict resolution, spam, guideline enforcement, and keeping tone safe during busy launches." },
+    { when: "2022 to 2024", role: "Regional Community Content Writer, Xiaomi", line: "Troubleshooting guides, how-tos and release notes that cut repeat tickets for common questions." },
+  ],
+  niceToHave: [
+    { ok: true,  l: "Zendesk or similar", d: "Front and Intercom" },
+    { ok: true,  l: "QA and bug reporting", d: "Two years at uTest" },
+    { ok: true,  l: "A second language", d: "Yoruba, native" },
+    { ok: true,  l: "Discord or Reddit communities", d: "44,000+ member Discord" },
+    { ok: false, l: "Mental health or crisis training", d: "Not yet. Happy to take Finch's training first." },
+    { ok: true,  l: "Small, fast-moving teams", d: "Fully remote in every role above, working async across time zones" },
+  ],
+  // Optional: real things you noticed in your first days with Finch.
+  // Leave empty to hide the section. Example: "The backup prompt was easy to miss on day one."
+  firstImpressions: [],
+};
+
+/* ---------- small helpers ---------- */
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const v = s => /^\[.*\]$/.test(s) ? `<span class="ph">${esc(s)}</span>` : esc(s);
+
+const ICONS = {
+  inbox:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6.5A2.5 2.5 0 0 1 6.5 4h11A2.5 2.5 0 0 1 20 6.5v7a2.5 2.5 0 0 1-2.5 2.5H11l-4.5 4v-4h0A2.5 2.5 0 0 1 4 13.5Z"/><path d="M9 9.5h6M9 12.5h4"/></svg>`,
+  bug:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="10.5" cy="10.5" r="6"/><path d="m15 15 5 5"/><path d="M8.5 9.5h4M8.5 12h2.5"/></svg>`,
+  care:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19s-7-4.4-7-9.6A3.9 3.9 0 0 1 12 7a3.9 3.9 0 0 1 7 2.4C19 14.6 12 19 12 19Z"/></svg>`,
+  notes:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3.5h9l3.5 3.5v13.5H6Z"/><path d="M14.5 3.5V7H18M9 11h6M9 14h6M9 17h3.5"/></svg>`,
+  me:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="3.5"/><path d="M5.5 20a6.5 6.5 0 0 1 13 0"/></svg>`,
+  mail:`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3.5" y="5.5" width="17" height="13" rx="2.5"/><path d="m4.5 7 7.5 6 7.5-6"/></svg>`,
+  check:`<svg viewBox="0 0 16 16" fill="none"><path d="m3.5 8.5 3 3 6-7" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  pencil:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 2.5l3 3L6 13H3v-3Z"/></svg>`,
+  info:`<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5"/><path d="M8 7.2V11M8 5h.01" stroke-linecap="round"/></svg>`,
+};
+
+/* ---------- ticket component ---------- */
+function ticket(t){
+  const statusCls = {Solved:"st-solved",Escalated:"st-esc","Handled with care":"st-care",Routed:"st-route"}[t.status];
+  const toggle = t.robotic ? `<div class="seg" role="group" aria-label="Reply style">
+      <button aria-pressed="false" data-voice="robotic">Robotic</button>
+      <button aria-pressed="true" data-voice="finch">Finch voice</button></div>` : `<span class="status ${statusCls}">${t.status}</span>`;
+  return `<article class="ticket" ${t.robotic ? 'data-voicebox' : ''}>
+    <div class="t-head">
+      <div class="av" style="background:${t.color[0]};color:${t.color[1]}">${t.who[0]}</div>
+      <div class="who"><b>${t.who}</b><span>${t.meta}</span></div>
+      ${toggle}
+    </div>
+    <div class="t-body">
+      <div class="msg msg-in"><div class="msg-label">${t.who.split(" ")[0]} wrote</div>${t.in}</div>
+      <div class="msg msg-out" data-reply="finch"><div class="msg-label">My reply</div>${t.out}</div>
+      ${t.robotic ? `<div class="msg msg-out robotic" data-reply="robotic" hidden><div class="msg-label">The reply I'd never send</div>${t.robotic}</div>` : ""}
+    </div>
+    <div class="why"><b>${ICONS.pencil} Why I wrote it this way</b><ul>${t.why.map(w=>`<li>${w}</li>`).join("")}</ul></div>
+  </article>`;
+}
+
+/* ---------- content ---------- */
+const BIRB = () => esc(CONFIG.birbName);
+
+const TICKETS = {
+  plus: {
+    who:"Maya R.", meta:"iPhone · Billing", color:["#FBF0D3","#8A6A1C"],
+    in:`<p>I paid for Plus last night and the app still shows the free version. I got charged. Please help, I really don't want to pay twice.</p>`,
+    out:`<p>Hi Maya, thanks for writing in, and you definitely won't pay twice. Let's get your Plus showing up.</p>
+      <ol><li>Fully close Finch, then open it again.</li><li>Go to Settings and tap <b>Restore Finch Plus Purchase</b>.</li><li>Check you're signed in to the same Apple ID you bought with.</li></ol>
+      <p>If it still isn't there, reply with the order ID from your Apple receipt email and I'll sort it out on our side. Nothing else needed.</p>`,
+    robotic:`<p>Dear Customer,</p><p>Thank you for contacting Support. Please attempt to restore your purchase via the application settings. If the issue persists, kindly provide proof of purchase.</p><p>Regards,<br>Support Team</p>`,
+    why:[
+      "Answered the fear before the fix. \"You won't pay twice\" is the sentence Maya is scanning for.",
+      "One action per step, so it works for someone reading on a small screen while stressed.",
+      "Asked for the least possible: an order ID, not bank screenshots.",
+      "Used the exact button name from the help center, so nobody hunts for a menu that doesn't exist.",
+    ],
+  },
+  community: {
+    who:"Theo K.", meta:"Android · Community", status:"Routed", color:["#D9EAF1","#3F6A80"],
+    in:`<p>I posted my friend code in a Finch community thread and now someone keeps sending me friend requests from new accounts after I removed them. It's making me not want to open the app.</p>`,
+    out:`<p>Hi Theo, I'm sorry, that's not okay, and thank you for telling us instead of just quietly leaving. You don't owe that person anything.</p>
+      <p>Here's what's happening now: I've passed this to the team that reviews safety reports, with the details you shared. You can also remove them again from your friends list any time. If you send me the usernames or the thread link, it'll help us act faster.</p>
+      <p>I'll follow up here once there's an update. Your space in Finch should feel safe.</p>`,
+    why:[
+      "Believed him first. No \"are you sure\" or asking him to justify how he feels.",
+      "Said exactly what happens next without promising a moderation outcome I don't control.",
+      "Internally: tagged it as safety, linked any similar reports, and flagged a possible pattern (friend codes shared publicly) to the Support Lead.",
+    ],
+  },
+  ad: {
+    who:"Priya S.", meta:"Email · Advertising", status:"Routed", color:["#FBEAE5","#B5675A"],
+    in:`<p>I saw a Finch ad on social media that made it seem like the app could fix depression in a week. I love Finch, but that felt wrong for people who are really struggling.</p>`,
+    out:`<p>Hi Priya, thank you for caring enough to tell us. You're right that this matters, especially for people in a hard place.</p>
+      <p>I've shared your note with the team that runs our ads. If you remember where you saw it, or have a screenshot or link, send it over and I'll add it so they can find the exact one.</p>
+      <p>I really appreciate you looking out for the community.</p>`,
+    why:[
+      "No defending the ad. She's on our side, and her point is about values, so I agree with the value.",
+      "Didn't promise it'll be pulled. I can promise it reaches the right people, so that's what I said.",
+      "Consistency: every ad concern gets the same path, with platform, date, and screenshot attached.",
+    ],
+  },
+  sync: {
+    who:"Sam O.", meta:"Android, new phone · Account & data", status:"Escalated", color:["#E8F1E2","#4C7849"],
+    in:`<p>Got a new phone, logged in, and my birb is a baby again. 200+ days gone. I'm honestly gutted.</p>`,
+    out:`<p>Hi Sam, I'm so sorry. After 200 days with your birb, that would gut anyone. Let's see what we can bring back.</p>
+      <ol><li>If you still have your old phone, please don't uninstall Finch from it. Open Settings, then Your Data, then Manual Backup, and send me that file.</li><li>Tell me how you logged in on the new phone (phone number or email), so I check the right account.</li><li>Your friend code, if it's handy.</li></ol>
+      <p>Even if a backup can't come back, we can restore your items and Rainbow Stones by hand. I've also sent this to our engineers. I'll reply as soon as I know more, and I won't make you explain it all twice.</p>`,
+    why:[
+      "Named the real loss (200 days), because it's not \"data\", it's their birb.",
+      "Protected the recovery path first. The old phone may hold the only copy, since data is stored on the device unless there's an account.",
+      "Gave a real floor (items and stones restored by hand) without promising the streak back before checking.",
+    ],
+  },
+  hard: {
+    who:"Jules", meta:"iPhone · Streak", status:"Handled with care", color:["#FBEAE5","#B5675A"],
+    in:`<p>this is probably dumb to send to support. my streak reset and i just cried. it was the one thing i'd kept going this month</p>`,
+    out:`<p>Hi Jules, it isn't dumb at all, and I'm really glad you wrote in.</p>
+      <p>Showing up for yourself every day this month, while things felt heavy, is a big deal. That doesn't disappear because a counter reset. Your birb remembers all of it.</p>
+      <p>I'm looking into what happened with your streak now and will get back to you by tomorrow. For weeks like this one, Pause Mode can keep your streak safe while you rest. No pressure to use it, it's just there.</p>
+      <p>And if things feel heavier than a streak right now, you don't have to carry that alone. Talking to someone you trust, or a free support line, can help. I'm happy to share one for where you are. You can always write back here, too.</p>`,
+    why:[
+      "Started with the person, not the ticket. Two lines of care, then the fix.",
+      "Reframed the reset without dismissing the tears. Never \"it's just a number.\"",
+      "Offered support as an open door, not a redirect. Leading with a hotline here can feel like being handed off.",
+      "Lowercase and \"one thing I'd kept going\" are signals I'd note. If later messages escalate, I move to tier 3 below.",
+    ],
+  },
+};
+
+function inboxContent(){
+  return `<p class="intro">Three tickets I wrote to practice the inbox. The people are made up, the situations come from what users actually post. Use the toggle on the first one to see the difference voice makes.</p>
+    ${ticket(TICKETS.plus)}${ticket(TICKETS.community)}${ticket(TICKETS.ad)}`;
+}
+
+function bugContent(){
+  return `<p class="intro">Data loss after switching phones is one of the most painful things a user can write in about. The reply comes first. Then the part users never see: a report an engineer can act on without asking me a single follow-up question. It's the format I used for client bugs during two years of QA at uTest.</p>
+    ${ticket(TICKETS.sync)}
+    <div class="block">
+      <h3 class="block-title">What I'd send the team</h3>
+      <div class="bug">
+        <div class="bug-top"><code>BUG</code> Account &amp; sync <span class="status st-esc sev">Severity: High · data loss</span></div>
+        <h4>Progress missing after logging in on a new Android device</h4>
+        <dl>
+          <dt>Reports</dt><dd>3 tickets this week (linked), plus similar App Store reviews</dd>
+          <dt>Environment</dt><dd>Android 14 and 15 · app version per ticket · phone-number login in 2 of 3</dd>
+          <dt>Steps</dt><dd><ol><li>On device A, create an account (Settings, Profile) and use Finch for 30+ days.</li><li>Install Finch on device B, tap Log In, verify with the phone code.</li><li>Open the home screen.</li></ol></dd>
+          <dt>Expected</dt><dd>Birb, streak and items load from the latest cloud backup (syncs about every 24 hours).</dd>
+          <dt>Actual</dt><dd>New baby birb. Old progress not visible.</dd>
+          <dt>Still unknown</dt><dd>Did device A ever finish a cloud backup? Was the account affected by the 18 Nov backup incident?</dd>
+          <dt>Workaround</dt><dd>Keep the app on device A and export a Manual Backup. If none exists, restore items and stones by hand from the friend code.</dd>
+          <dt>User impact</dt><dd>Long-term users, high emotional weight. Worth a known-issues note if confirmed.</dd>
+        </dl>
+      </div>
+      <div class="honest">${ICONS.info}<span>Illustrative. I haven't reproduced this on my own device yet, and I'd never file "steps" I hadn't tested. This is the format and the questions I'd bring.</span></div>
+    </div>
+    <div class="block">
+      <h3 class="block-title">How I follow a bug before filing it</h3>
+      <ul class="triage">
+        <li><i>1</i><span>Collect version, OS, device and sign-in method from every report</span></li>
+        <li><i>2</i><span>Search existing tickets and known issues so it's one report, not five</span></li>
+        <li><i>3</i><span>Try to reproduce it on iOS and Android with a test account</span></li>
+        <li><i>4</i><span>Write what's still unknown, so engineers know what I didn't check</span></li>
+        <li><i>5</i><span>Tag every affected user so they all hear back when it's fixed</span></li>
+        <li><i>6</i><span>Update the macro and known-issues note the same day</span></li>
+      </ul>
+    </div>`;
+}
+
+function careContent(){
+  return `<p class="intro">Your post says the tickets that reach a human are often from people going through a hard time. This is how I'd hold those. A reply first, then the playbook behind it.</p>
+    ${ticket(TICKETS.hard)}
+    <div class="block">
+      <h3 class="block-title">Soft landing: three levels of care</h3>
+      <div class="tiers">
+        <div class="tier t1">
+          <div class="tier-top"><span class="n">1</span><h4>Having a hard day</h4></div>
+          <div class="cols">
+            <div><b>Signs</b>Frustration or sadness tied to something in the app: a lost streak, a bug, a missed reminder.</div>
+            <div><b>What I do</b><ul><li>Acknowledge the feeling in the first line</li><li>Fix the actual problem, quickly</li><li>Keep the warmth in proportion. Kind, never syrupy.</li></ul></div>
+          </div>
+        </div>
+        <div class="tier t2">
+          <div class="tier-top"><span class="n">2</span><h4>Struggling</h4></div>
+          <div class="cols">
+            <div><b>Signs</b>Feeling alone, hopeless, or "this app is the only thing keeping me going."</div>
+            <div><b>What I do</b><ul><li>Everything in level 1</li><li>Offer support as a gentle, optional door</li><li>Invite them to write back, and check for a reply</li><li>Ask the Support Lead for a second read if I'm unsure</li></ul></div>
+          </div>
+        </div>
+        <div class="tier t3">
+          <div class="tier-top"><span class="n">3</span><h4>May not be safe</h4></div>
+          <div class="cols">
+            <div><b>Signs</b>Any mention of self-harm, suicide, or being in danger. I take every mention seriously.</div>
+            <div><b>What I do</b><ul><li>Reply right away, warmly and directly</li><li>Share crisis support for their region, plus Finch's in-app crisis resources, and emergency services if they're in immediate danger</li><li>Escalate to the Support Lead under Finch's protocol</li><li>Never close it with a macro</li></ul></div>
+          </div>
+          <div class="lines" aria-label="Examples of crisis lines">
+            <div class="line"><b>988</b>Call or text · US Suicide &amp; Crisis Lifeline</div>
+            <div class="line"><b>116 123</b>Samaritans · UK and Ireland</div>
+            <div class="line"><b>findahelpline.com</b>Free lines in many other countries</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="block two">
+      <div class="card"><h4>What I won't do</h4><ul><li>Diagnose, or act like a therapist</li><li>Argue with how someone feels</li><li>Promise privacy beyond what policy allows</li><li>Leave a heavy ticket sitting in the queue</li></ul></div>
+      <div class="card"><h4>Looking after the person replying</h4><ul><li>A short reset after a heavy ticket</li><li>Debrief with the Lead, so hard ones are shared, not carried alone</li><li>Clear limits, which make for steadier replies over time</li></ul></div>
+    </div>`;
+}
+
+/* Field notes: filled from public research (see sources at the bottom of the section). */
+const FIELD = {
+  sample: "~200 reviews read, plus a 40k-review analysis",
+  range: "Weighted to 26 to 30 Nov 2026",
+  themes: [
+    { name:"\"This app helped me\"", freq:3,
+      desc:"The loudest theme by far. Roughly 29 of the 100 newest App Store reviews, and most of the top-rated ones, are about real change.",
+      ex:"People credit their birb with getting them through depression, panic attacks, grief, and building ADHD routines. Some use it with their kids.",
+      tags:[{k:"lead",l:"Team"}], action:"Worth a short monthly roundup. It reminds the team why the hard tickets matter." },
+    { name:"Trials, billing and the paywall", freq:3,
+      desc:"The top complaint among negative reviews. Appbot puts pricing at about 27% of negative iOS reviews, with around 80 of 1,200 describing a trial that turned into a charge. 4 of 14 Trustpilot reviews say the same.",
+      ex:"Started a free trial, forgot about it, and was charged for a full year with no reminder.",
+      tags:[{k:"macro",l:"Macro"},{k:"help",l:"Help center"},{k:"product",l:"Product"}], action:"Clear trial and refund replies, and a product flag for a trial-ending reminder." },
+    { name:"Data loss and signing in", freq:2,
+      desc:"Fewer reviews, highest stakes. 3 of the 100 newest reviews, and 28 explicit cases in Appbot's set. The 18 Nov backup incident on the status page means these are likely in the queue right now.",
+      ex:"Moved to a new phone, logged in, and the birb and streak were gone.",
+      tags:[{k:"macro",l:"Macro"},{k:"help",l:"Help center"}], action:"A recovery checklist (backup file, friend code, items, stones), and an earlier nudge to create an account." },
+    { name:"Bugs after updates", freq:2,
+      desc:"Appbot's biggest negative topic on iOS (32%). Recent ones are small but visible.",
+      ex:"An outfit shows as equipped, but the birb isn't wearing it. A verification code that never arrives.",
+      tags:[{k:"help",l:"Known issues"},{k:"product",l:"Bug reports"}], action:"Group duplicates into one report, and keep the known-issues note current." },
+    { name:"Hearing back from support", freq:2,
+      desc:"7 of 14 Trustpilot reviewers say they got no reply or an unhelpful one. Appbot found developer replies on only 2 of 1,200 negative reviews.",
+      ex:"Emailed about a charge, waited, and ended up leaving a review instead.",
+      tags:[{k:"lead",l:"Support Lead"}], action:"Public review replies are cheap. A warm answer under a 1-star review shows care to everyone reading it." },
+    { name:"Feature requests", freq:3,
+      desc:"18 of the 100 newest reviews ask for something, mostly with affection.",
+      ex:"Keep the November gratitude jar all year, let me rearrange furniture, add a \"claim all\" button, more micropets.",
+      tags:[{k:"product",l:"Product"}], action:"A simple weekly tally, so requests show up as numbers, not anecdotes." },
+    { name:"Feeling included", freq:1,
+      desc:"Rare but worth hearing. A few reviewers want content that reflects them.",
+      ex:"Holiday content that leans on Christmas, requests for textured-hair options, and one therapist noting streaks can reward productivity over rest.",
+      tags:[{k:"product",l:"Product"}], action:"Pass on as-is. These are small numbers with a lot of trust behind them." },
+  ],
+  next: [
+    "Check the reply we use for the 18 Nov backup incident is still accurate, since data-loss tickets are probably still arriving.",
+    "Flag a help center mismatch: the FAQ still says family plans aren't supported, but the new Family Plan article (23 Nov) says they are.",
+    "Tighten the trial replies: the 3-day Plus Preview ends on its own, the 7-day trial renews unless cancelled, and refunds go through Apple or Google.",
+    "Start the weekly feature tally. The gratitude jar is leading this week.",
+  ],
+  sources: [
+    { l:"Appbot review analysis (Aug 2026)", u:"https://appbot.co/blog/finch-app-reviews-emotional-attachment-user-retention-product-loyalty/" },
+    { l:"Trustpilot", u:"https://www.trustpilot.com/review/finchcare.com" },
+    { l:"Finch help center FAQ", u:"https://help.finchcare.com/hc/en-us/articles/41672084300557-FAQs" },
+    { l:"Finch app status", u:"https://help.finchcare.com/hc/en-us/articles/38284234302989-Finch-App-Status" },
+  ],
+};
+
+function notesContent(){
+  const freq = n => `<span class="freq">${["Low","Medium","High"][n-1]} ${[1,2,3].map(i=>`<i class="${i<=n?"on":""}"></i>`).join("")}</span>`;
+  const tag = t => `<span class="tag ${t.k}">${t.l}</span>`;
+  const fresh = CONFIG.firstImpressions.length ? `<div class="block"><h3 class="block-title">My own first days with Finch</h3><div class="card"><ul>${CONFIG.firstImpressions.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div></div>` : "";
+  return `<p class="intro">A practice version of the weekly note I'd send the Support Lead and product team. I read about 200 public reviews, plus one larger study of 40,000, and grouped what people keep writing about. Examples are paraphrased.</p>
+    <div class="fn-meta"><span class="chip">${FIELD.sample}</span><span class="chip">${FIELD.range}</span><span class="chip">App Store · Trustpilot · Appbot</span></div>
+    <div class="themes">${FIELD.themes.map(t=>`
+      <div class="theme">
+        <h4>${t.name}</h4>${freq(t.freq)}
+        <p>${t.desc}</p>
+        <div class="ex">${t.ex}</div>
+        <div class="act">${t.tags.map(tag).join("")}<span>${t.action}</span></div>
+      </div>`).join("")}</div>
+    <div class="block"><h3 class="block-title">If I started this week, I'd</h3><ol class="nextweek">${FIELD.next.map(n=>`<li><span>${n}</span></li>`).join("")}</ol></div>
+    ${fresh}
+    <p class="src">Sources: ${FIELD.sources.map(s=>`<a href="${s.u}" target="_blank" rel="noopener">${s.l}</a>`).join(" · ")}. Frequencies are a rough read of a small sample, not statistics. Gap: I couldn't access Reddit, so community voices are underrepresented here. That's the first thing I'd fix.</p>`;
+}
+
+function meContent(){
+  const c = CONFIG;
+  return `<div class="me"><div class="face">${c.firstName.startsWith("[") ? "?" : esc(c.firstName[0])}</div>
+      <div><h3>${v(c.name)}</h3><p>${v(c.location)} · ${v(c.timezone)}</p></div></div>
+    <div class="facts">
+      <div class="fact"><span>Support and QA</span><b>3+ years, remote</b></div>
+      <div class="fact"><span>Languages</span><b>${v(c.languages)}</b></div>
+      <div class="fact"><span>Finch</span><b>Day 2, with ${BIRB()}</b></div>
+    </div>
+    <div class="block">
+      <p class="quote">I won't pretend I've had a birb for years. I met Finch yesterday. What I can show you is how fast I learn a product, and how I treat the people who use it.</p>
+    </div>
+    <div class="block">
+      <h3 class="block-title">Support experience</h3>
+      <ul class="timeline">${c.experience.map(e=>`<li><span>${v(e.when)}</span><div><b>${v(e.role)}</b>${v(e.line)}</div></li>`).join("")}</ul>
+    </div>
+    <div class="block">
+      <h3 class="block-title">Your "nice to have" list, checked honestly</h3>
+      <ul class="nth">${c.niceToHave.map(n=>`<li class="${n.ok?"ok":"no"}"><span class="mk">${n.ok?ICONS.check:""}</span><div><b>${esc(n.l)}</b>${esc(n.d)}</div></li>`).join("")}</ul>
+    </div>
+    <div class="block">
+      <h3 class="block-title">Something I built that fits this job</h3>
+      <div class="card"><h4>A support triage console</h4>It sorts each ticket by category and severity, drafts a reply, and refuses to escalate a bug that has no reproduction steps. Testing it on realistic tickets turned up a matching flaw that sent the most urgent ticket to the bottom of the queue. Finding that before users did is the habit I'd bring.</div>
+    </div>
+    <div class="block">
+      <h3 class="block-title">Why being new is useful for a while</h3>
+      <div class="two">
+        <div class="card"><h4>I still see what new users see</h4>Day-one confusion is fresh for me. That's worth writing down before it fades, for onboarding and help center fixes.</div>
+        <div class="card"><h4>I learn the way the job needs</h4>Everything here came from two days with the app, the help center, and public reviews. New features will get the same treatment.</div>
+      </div>
+    </div>`;
+}
+
+function postcardContent(){
+  const c = CONFIG;
+  const mail = c.email.startsWith("[") ? "#" : `mailto:${encodeURIComponent(c.email)}?subject=${encodeURIComponent("Part-Time Support Agent: let's talk")}`;
+  return `<div class="postcard">
+      <div class="l">
+        <p>Dear Finch team,</p>
+        <p>${BIRB()} found this on the way back. It says I'd love to help the people who write in to you feel heard: quickly, accurately, and kindly.</p>
+        <p>You've seen how I write, how I follow a bug, how I hold a hard conversation, and how I listen to users at scale. I'd love to talk about what you need next.</p>
+        <div class="sig">${v(c.firstName)}</div>
+      </div>
+      <div class="r">
+        <div class="stamp"><svg viewBox="0 0 120 120" aria-hidden="true"><ellipse cx="60" cy="70" rx="35" ry="33" fill="#A9D6C3"/><ellipse cx="60" cy="82" rx="22" ry="18" fill="#EAF6EF"/><circle cx="48" cy="62" r="4" fill="#2F2E2B"/><circle cx="72" cy="62" r="4" fill="#2F2E2B"/><path d="M55 67.5q5-3.5 10 0q-5 6-10 0Z" fill="#EFA25A"/><path d="M60 37v-9" stroke="#6E9E6A" stroke-width="3" stroke-linecap="round"/><path d="M60 30c-3-8-10-11-17-10 2 7 8 11 17 10Z" fill="#7FAE7A"/><path d="M60 28c2-8 9-12 16-11-1 7-7 12-16 11Z" fill="#94BE8E"/></svg></div>
+        <div class="addr">To: The User Happiness team</div>
+        <div class="addr">From: ${v(c.name)}</div>
+        <div class="addr">${v(c.email)}</div>
+        <div class="addr">${esc(c.linkedin)}</div>
+        <a class="btn block" href="${mail}">${ICONS.mail} ${c.firstName.startsWith("[") ? "Get in touch" : "Reply to " + esc(c.firstName)}</a>
+      </div>
+    </div>`;
+}
+
+const GOALS = [
+  { title:"Answer the inbox with care", sub:"Three tickets: billing, community safety, an ad concern", ic:"inbox", tint:"var(--leaf-tint)", tone:"var(--leaf-deep)", body:inboxContent,
+    done:"That's how people should feel when they write in." },
+  { title:"Follow a bug to its source", sub:"A lost-progress ticket, and the report engineers get", ic:"bug", tint:"var(--sun-tint)", tone:"#8A6A1C", body:bugContent,
+    done:"Bugs get fixed faster with a clean report." },
+  { title:"Sit with someone having a hard day", sub:"A gentle reply, and a playbook for harder ones", ic:"care", tint:"var(--rose-tint)", tone:"var(--rose-deep)", body:careContent,
+    done:"Thank you for reading that one slowly." },
+  { title:"Listen to what users are saying", sub:"Field notes from 200+ public reviews", ic:"notes", tint:"var(--sky)", tone:"#3F6A80", body:notesContent,
+    done:"Patterns spotted. The product team would like those." },
+  { title:"Meet the person behind the replies", sub:"Experience, availability, and the honest bit", ic:"me", tint:"#EFE8DA", tone:"var(--ink-2)", body:meContent,
+    done:"Nice to meet you properly." },
+];
+
+const MOODS = [
+  { k:"calm", l:"Calm", say:"Love that. Let's keep it calm: this takes about six minutes.",
+    svg:`<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" fill="#E8F1E2"/><path d="M9 12.5h2.5M16.5 12.5H19" stroke="#4C7849" stroke-width="2" stroke-linecap="round"/><path d="M10 17.5q4 3 8 0" stroke="#4C7849" stroke-width="2" stroke-linecap="round"/></svg>` },
+  { k:"busy", l:"Busy", say:"Busy weeks deserve short reads. Each goal is about a minute.",
+    svg:`<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" fill="#FBF0D3"/><circle cx="10" cy="12.5" r="1.6" fill="#8A6A1C"/><circle cx="18" cy="12.5" r="1.6" fill="#8A6A1C"/><path d="M10 18h8" stroke="#8A6A1C" stroke-width="2" stroke-linecap="round"/></svg>` },
+  { k:"swamped", l:"Swamped", say:"Then skip the tapping. \"Read it all on one page\" has everything.",
+    svg:`<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" fill="#FBEAE5"/><path d="M8.5 11l3 1.5M19.5 11l-3 1.5" stroke="#B5675A" stroke-width="2" stroke-linecap="round"/><path d="M10 19q4-3 8 0" stroke="#B5675A" stroke-width="2" stroke-linecap="round"/></svg>` },
+  { k:"curious", l:"Curious", say:"Same! Start with the inbox. That's where the good stuff is.",
+    svg:`<svg viewBox="0 0 28 28" fill="none"><circle cx="14" cy="14" r="12" fill="#D9EAF1"/><circle cx="10" cy="12.5" r="1.6" fill="#3F6A80"/><circle cx="18" cy="12" r="2.2" fill="#3F6A80"/><circle cx="14" cy="18.5" r="2" stroke="#3F6A80" stroke-width="2"/></svg>` },
+];
+
+const LINES = [
+  () => `Hi! I'm ${CONFIG.birbName}. I hatched yesterday. We've been busy.`,
+  () => `1 energy! Small steps count.`,
+  () => `2 down. I'm feeling a bit taller.`,
+  () => `3 of 5. Halfway is a real place.`,
+  () => `One more and I can go exploring!`,
+  () => `I've got enough energy for an adventure!`,
+];
+
+/* ---------- state ---------- */
+const KEY = "pitch-five-goals-v1";
+let state = { done:[], mood:null, adventured:false };
+try { Object.assign(state, JSON.parse(localStorage.getItem(KEY) || "{}")); } catch(e){}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch(e){} };
+
+/* ---------- render ---------- */
+function say(text){
+  const b = $("#bubble");
+  b.classList.add("swap");
+  setTimeout(()=>{ b.textContent = text; b.classList.remove("swap"); }, 180);
+}
+function hop(){
+  const w = $("#birbWrap");
+  w.classList.remove("hop"); void w.offsetWidth; w.classList.add("hop");
+}
+function renderEnergy(){
+  const n = state.done.length;
+  $("#pips").innerHTML = [0,1,2,3,4].map(i=>`<span class="pip ${i<n?"on":""}"></span>`).join("");
+  $("#energyNum").textContent = `${n}/5`;
+  $("#goalsCount").textContent = `${n} of 5 done`;
+  $("#adventure").classList.toggle("show", n===5);
+  $("#advBtn").textContent = state.adventured ? "Read the postcard again" : "Send on adventure";
+}
+function renderGoals(){
+  $("#goals").innerHTML = GOALS.map((g,i)=>{
+    const d = state.done.includes(i);
+    return `<li><button class="goal ${d?"done":""}" data-open="${i}" style="--tint:${g.tint};--tone:${g.tone}">
+      <span class="ic">${ICONS[g.ic]}</span>
+      <span><h3>${g.title}</h3><small>${g.sub}</small><span class="plus">${d?"Done":"+1 energy"}</span></span>
+      <span class="chk" aria-label="${d?"Completed":"Not completed"}">${ICONS.check}</span>
+    </button></li>`;
+  }).join("");
+}
+function renderMoods(){
+  $("#moods").innerHTML = MOODS.map(m=>`<button class="mood" data-mood="${m.k}" aria-pressed="${state.mood===m.k}">${m.svg}${m.l}</button>`).join("");
+}
+
+/* ---------- sheet ---------- */
+let lastFocus = null, current = null;
+function openSheet({eyebrow,title,ic,tint,tone,html,foot}){
+  lastFocus = document.activeElement;
+  $("#sheetEyebrow").textContent = eyebrow;
+  $("#sheetTitle").textContent = title;
+  const icEl = $("#sheetIc");
+  icEl.innerHTML = ICONS[ic]; icEl.style.background = tint; icEl.style.color = tone;
+  $("#sheetBody").innerHTML = html;
+  $("#sheetBody").scrollTop = 0;
+  $("#sheetFoot").innerHTML = foot;
+  $("#scrim").classList.add("open");
+  $("#sheet").classList.add("open");
+  document.body.style.overflow = "hidden";
+  setTimeout(()=>$("#sheetClose").focus(), 50);
+}
+function closeSheet(){
+  $("#scrim").classList.remove("open");
+  $("#sheet").classList.remove("open");
+  document.body.style.overflow = "";
+  current = null;
+  if (lastFocus) lastFocus.focus();
+}
+function openGoal(i){
+  const g = GOALS[i]; current = i;
+  const d = state.done.includes(i);
+  openSheet({
+    eyebrow:`Goal ${i+1} of 5`, title:g.title, ic:g.ic, tint:g.tint, tone:g.tone, html:g.body(),
+    foot: d ? `<button class="btn ghost block" data-close>Done · close</button>`
+            : `<button class="btn block" data-complete="${i}">${ICONS.check.replace('viewBox','width="18" height="18" viewBox')} Complete goal · +1 energy</button>`,
+  });
+}
+function completeGoal(i){
+  if (!state.done.includes(i)) state.done.push(i);
+  save(); closeSheet(); renderGoals(); renderEnergy();
+  const t = $("#toast"); t.classList.add("show"); setTimeout(()=>t.classList.remove("show"), 1600);
+  setTimeout(()=>{ hop(); say(state.done.length===5 ? LINES[5]() : `${GOALS[i].done} ${LINES[state.done.length]()}`); }, 250);
+  if (state.done.length===5) setTimeout(()=>$("#adventure").scrollIntoView({behavior:"smooth",block:"center"}), 600);
+}
+function readAll(){
+  const html = GOALS.map((g,i)=>`<section class="readall-sec"><h3><span class="ic" style="background:${g.tint};color:${g.tone}">${ICONS[g.ic]}</span>${g.title}</h3>${g.body()}</section>`).join("")
+    + `<section class="readall-sec"><h3><span class="ic" style="background:var(--sun-tint);color:#8A6A1C">${ICONS.mail}</span>And a postcard</h3>${postcardContent()}</section>`;
+  openSheet({ eyebrow:"Everything, one page", title:"The whole application", ic:"notes", tint:"var(--paper-2)", tone:"var(--ink-2)", html, foot:`<button class="btn ghost block" data-close>Close</button>` });
+}
+function adventure(){
+  if (state.adventured){ showPostcard(); return; }
+  const w = $("#birbWrap"), btn = $("#advBtn");
+  btn.disabled = true;
+  say(`Off I go!`);
+  setTimeout(()=>{ w.classList.add("away"); $("#bubble").style.opacity = 0; $("#awayNote").classList.add("show"); }, 500);
+  setTimeout(()=>{ $("#awayNote").classList.remove("show"); w.classList.remove("away"); $("#bubble").style.opacity = ""; }, 3200);
+  setTimeout(()=>{ hop(); say(`I'm back! I found a postcard for you.`); state.adventured = true; save(); btn.disabled = false; renderEnergy(); }, 4300);
+  setTimeout(showPostcard, 5300);
+}
+function showPostcard(){
+  openSheet({ eyebrow:`${CONFIG.birbName} brought this back`, title:"A postcard from the adventure", ic:"mail", tint:"var(--sun-tint)", tone:"#8A6A1C",
+    html:postcardContent(), foot:`<button class="btn ghost block" data-close>Close</button>` });
+}
+
+/* ---------- events ---------- */
+document.addEventListener("click", e=>{
+  const o = e.target.closest("[data-open]"); if (o){ openGoal(+o.dataset.open); return; }
+  const c = e.target.closest("[data-complete]"); if (c){ completeGoal(+c.dataset.complete); return; }
+  if (e.target.closest("[data-close]")) { closeSheet(); return; }
+  const m = e.target.closest("[data-mood]");
+  if (m){ state.mood = m.dataset.mood; save(); renderMoods(); hop(); say(MOODS.find(x=>x.k===state.mood).say); return; }
+  const vb = e.target.closest("[data-voice]");
+  if (vb){
+    const box = vb.closest("[data-voicebox]");
+    box.querySelectorAll("[data-voice]").forEach(b=>b.setAttribute("aria-pressed", b===vb));
+    box.querySelectorAll("[data-reply]").forEach(r=>r.hidden = r.dataset.reply!==vb.dataset.voice);
+  }
+});
+$("#sheetClose").onclick = closeSheet;
+$("#scrim").onclick = closeSheet;
+$("#readAllBtn").onclick = readAll;
+$("#advBtn").onclick = adventure;
+$("#resetBtn").onclick = ()=>{ state = {done:[],mood:null,adventured:false}; save(); renderAll(); say(LINES[0]()); };
+document.addEventListener("keydown", e=>{ if (e.key==="Escape" && $("#sheet").classList.contains("open")) closeSheet(); });
+
+function renderAll(){
+  $("#advName").textContent = CONFIG.birbName;
+  renderMoods(); renderGoals(); renderEnergy();
+}
+renderAll();
+$("#bubble").textContent = state.done.length ? LINES[state.done.length]() : LINES[0]();
+</script>
+</body>
+</html>
